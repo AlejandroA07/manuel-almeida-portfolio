@@ -15,6 +15,26 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      ;(() => {
+        try {
+          const key = 'portfolio-theme-v2'
+          const saved = localStorage.getItem(key)
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+          const isDark = saved === 'dark' || (saved === null && prefersDark)
+          
+          if (isDark) {
+            document.documentElement.classList.add('dark')
+            document.documentElement.style.colorScheme = 'dark'
+          } else {
+            document.documentElement.classList.remove('dark')
+            document.documentElement.style.colorScheme = 'light'
+          }
+        } catch {
+          // ignore
+        }
+      })()
+    </script>
     <title>Manuel Almeida — Portfolio</title>
   </head>
   <body>

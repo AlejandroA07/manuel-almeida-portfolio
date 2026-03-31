@@ -2,9 +2,15 @@ import {
   ArrowDownRight,
   Code,
   ExternalLink,
+  Eye,
   Link2,
+  MapPin,
   Mail,
+  Phone,
+  Sun,
 } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { useEffect, useState } from 'react'
 import { Container } from './components/Container'
 import { Reveal } from './components/Reveal'
 import { Section } from './components/Section'
@@ -12,6 +18,32 @@ import { Tag } from './components/Tag'
 import { site } from './content/site'
 
 function App() {
+  const THEME_KEY = 'portfolio-theme-v2'
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    const saved = localStorage.getItem(THEME_KEY)
+    if (saved === 'dark' || saved === 'light') return saved
+    return window.matchMedia('(prefers-color-scheme: dark)').matches
+      ? 'dark'
+      : 'light'
+  })
+  const [activePersonalCard, setActivePersonalCard] = useState<string | null>(
+    null,
+  )
+
+  useEffect(() => {
+    const root = document.documentElement
+    if (theme === 'dark') {
+      root.classList.add('dark')
+      root.style.colorScheme = 'dark'
+    } else {
+      root.classList.remove('dark')
+      root.style.colorScheme = 'light'
+    }
+    localStorage.setItem(THEME_KEY, theme)
+  }, [theme])
+
+  const personalCards = site.personalSpace.cards
+
   return (
     <div className="min-h-dvh">
       <header className="sticky top-0 z-50 border-b border-zinc-200/80 bg-white/70 backdrop-blur dark:border-zinc-800/80 dark:bg-zinc-950/70">
@@ -29,18 +61,15 @@ function App() {
               </a>
               <a
                 className="hover:text-zinc-900 dark:hover:text-zinc-50"
-                href="#personal-space"
-              >
-                Personal Space
-              </a>
-              <a
-                className="hover:text-zinc-900 dark:hover:text-zinc-50"
                 href="#projects"
               >
                 Projects
               </a>
-              <a className="hover:text-zinc-900 dark:hover:text-zinc-50" href="#skills">
-                Skills
+              <a
+                className="hover:text-zinc-900 dark:hover:text-zinc-50"
+                href="#personal-space"
+              >
+                Personal Space
               </a>
               <a
                 className="hover:text-zinc-900 dark:hover:text-zinc-50"
@@ -49,13 +78,24 @@ function App() {
                 Contact
               </a>
             </div>
-            <a
-              className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-4 py-2 text-sm text-zinc-900 shadow-sm shadow-zinc-950/5 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 dark:hover:bg-zinc-900"
-              href={`mailto:${site.email}`}
+            <button
+              type="button"
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="inline-flex h-9 items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white px-3 text-xs font-semibold tracking-tight text-zinc-900 shadow-sm shadow-zinc-950/5 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 dark:hover:bg-zinc-900"
+              onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
             >
-              <Mail className="h-4 w-4" aria-hidden />
-              Email
-            </a>
+              {theme === 'dark' ? (
+                <>
+                  <Sun className="h-3.5 w-3.5" />
+                  Light
+                </>
+              ) : (
+                <>
+                  <Eye className="h-3.5 w-3.5" />
+                  Dark
+                </>
+              )}
+            </button>
           </nav>
         </Container>
       </header>
@@ -65,14 +105,11 @@ function App() {
           <Container>
             <Reveal>
               <p className="mb-4 text-xs font-medium uppercase tracking-[0.22em] text-zinc-500 dark:text-zinc-400">
-                {site.location}
+                {site.roleLine}
               </p>
               <h1 className="text-balance text-4xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-6xl">
                 {site.name}
               </h1>
-              <p className="mt-4 text-pretty text-lg text-zinc-600 dark:text-zinc-300 sm:text-xl">
-                {site.roleLine}
-              </p>
               <p className="mt-6 max-w-2xl text-pretty text-zinc-600 dark:text-zinc-300">
                 {site.intro}
               </p>
@@ -125,79 +162,31 @@ function App() {
         </section>
 
         <Section id="about" title="About" eyebrow="Summary">
-          <div className="grid gap-8 sm:grid-cols-5">
-            <Reveal>
-              <div className="sm:col-span-3">
-                <div className="space-y-4 text-zinc-600 dark:text-zinc-300">
-                  {site.about.map((paragraph) => (
-                    <p key={paragraph} className="text-pretty leading-relaxed">
-                      {paragraph}
-                    </p>
-                  ))}
-                </div>
-              </div>
-            </Reveal>
-            <Reveal>
-              <div className="sm:col-span-2">
-                <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-6 dark:border-zinc-800 dark:bg-zinc-900/40">
-                  <p className="text-sm font-medium text-zinc-900 dark:text-zinc-50">
-                    What I care about
-                  </p>
-                  <ul className="mt-4 space-y-2 text-sm text-zinc-600 dark:text-zinc-300">
-                    <li>Clean architecture</li>
-                    <li>Fast iteration</li>
-                    <li>Maintainable code</li>
-                    <li>Subtle, purposeful UI</li>
-                  </ul>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </Section>
-
-        <Section
-          id="personal-space"
-          title={site.personalSpace.title}
-          eyebrow="Optional"
-        >
           <Reveal>
-            <p className="mb-8 max-w-3xl text-pretty text-zinc-600 dark:text-zinc-300">
-              {site.personalSpace.blurb}
-            </p>
+            <div className="space-y-4 text-zinc-600 dark:text-zinc-300">
+              {site.about.map((paragraph) => (
+                <p key={paragraph} className="text-pretty leading-relaxed">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+            <div className="mt-7">
+              <a
+                href="#personal-space"
+                className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-5 py-3 text-sm font-medium text-zinc-900 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 dark:hover:bg-zinc-900"
+              >
+                Read more about me in Personal Space
+                <ArrowDownRight className="h-4 w-4" aria-hidden />
+              </a>
+            </div>
           </Reveal>
-          <div className="grid gap-6 sm:grid-cols-2">
-            <Reveal>
-              <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm shadow-zinc-950/5 dark:border-zinc-800 dark:bg-zinc-950">
-                <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">
-                  Hardware
-                </p>
-                <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-zinc-600 dark:text-zinc-300">
-                  {site.personalSpace.hardware.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-            <Reveal>
-              <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm shadow-zinc-950/5 dark:border-zinc-800 dark:bg-zinc-950">
-                <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">
-                  Workflow
-                </p>
-                <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-zinc-600 dark:text-zinc-300">
-                  {site.personalSpace.workflow.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-          </div>
         </Section>
 
         <Section id="projects" title="Projects" eyebrow="Selected work">
           <div className="grid gap-6 sm:grid-cols-2">
             {site.projects.map((project) => (
               <Reveal key={project.title}>
-                <div className="flex h-full flex-col justify-between rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm shadow-zinc-950/5 dark:border-zinc-800 dark:bg-zinc-950">
+                <div className="flex h-full flex-col justify-between rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm shadow-zinc-950/5 dark:border-zinc-800 dark:bg-zinc-900/40">
                   <div>
                     <div className="flex items-start justify-between gap-4">
                       <h3 className="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
@@ -248,35 +237,95 @@ function App() {
           </div>
         </Section>
 
-        <Section id="skills" title="Skills" eyebrow="What I use">
-          <div className="grid gap-6 sm:grid-cols-3">
-            {site.skills.map((group) => (
-              <Reveal key={group.title}>
-                <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-6 dark:border-zinc-800 dark:bg-zinc-900/40">
-                  <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">
-                    {group.title}
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {group.items.map((item) => (
-                      <Tag key={item}>{item}</Tag>
-                    ))}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+        <Section
+          id="personal-space"
+          title={site.personalSpace.title}
+          eyebrow="Optional"
+        >
+          <Reveal>
+            <p className="mb-8 max-w-3xl text-pretty text-zinc-600 dark:text-zinc-300">
+              {site.personalSpace.blurb}
+            </p>
+          </Reveal>
+
+          <motion.div layout className="grid gap-4">
+            {personalCards.map((card) => {
+              const isActive = card.id === activePersonalCard
+              return (
+                <motion.div
+                  key={card.id}
+                  layout
+                  transition={{ duration: 0.25, ease: 'easeOut' }}
+                  className={[
+                    'rounded-2xl border shadow-sm shadow-zinc-950/5',
+                    isActive
+                      ? 'border-zinc-300 bg-white dark:border-zinc-700 dark:bg-zinc-950'
+                      : 'border-zinc-200 bg-zinc-50 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900/40 dark:hover:bg-zinc-900/60',
+                  ].join(' ')}
+                >
+                  <button
+                    type="button"
+                    className="flex w-full items-start justify-between gap-6 p-6 text-left"
+                    onClick={() =>
+                      setActivePersonalCard((current) =>
+                        current === card.id ? null : card.id,
+                      )
+                    }
+                    aria-expanded={isActive}
+                  >
+                    <div>
+                      <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">
+                        {card.title}
+                      </p>
+                      <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">
+                        {card.intro}
+                      </p>
+                    </div>
+                    <span className="mt-0.5 text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+                      {isActive ? 'Close' : 'Open'}
+                    </span>
+                  </button>
+
+                  {isActive ? (
+                    <div className="px-6 pb-6">
+                      <ul className="mt-2 list-disc space-y-2 pl-5 text-sm text-zinc-600 dark:text-zinc-300">
+                        {card.bullets.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                      <p className="mt-5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+                        {card.details}
+                      </p>
+                    </div>
+                  ) : null}
+                </motion.div>
+              )
+            })}
+          </motion.div>
         </Section>
 
         <Section id="contact" title="Contact" eyebrow="Let’s talk">
           <Reveal>
-            <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm shadow-zinc-950/5 dark:border-zinc-800 dark:bg-zinc-950 sm:flex-row sm:items-center">
+            <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm shadow-zinc-950/5 dark:border-zinc-800 dark:bg-zinc-900/40 sm:flex-row sm:items-center">
               <div>
                 <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">
                   Want to work together?
                 </p>
-                <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-300">
-                  Email me and I’ll get back to you.
-                </p>
+                <div className="mt-3 space-y-2 text-sm text-zinc-600 dark:text-zinc-300">
+                  <p className="inline-flex items-center gap-2">
+                    <MapPin className="h-4 w-4" aria-hidden />
+                    {site.address}
+                  </p>
+                  <p className="inline-flex items-center gap-2">
+                    <Phone className="h-4 w-4" aria-hidden />
+                    <a
+                      className="hover:text-zinc-900 dark:hover:text-zinc-50"
+                      href={`tel:${site.phone}`}
+                    >
+                      {site.phone}
+                    </a>
+                  </p>
+                </div>
               </div>
               <a
                 className="inline-flex items-center gap-2 rounded-full bg-zinc-900 px-5 py-3 text-sm font-medium text-white hover:bg-zinc-800 dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-white"
@@ -303,7 +352,10 @@ function App() {
                 target="_blank"
                 rel="noreferrer"
               >
-                GitHub
+                <span className="inline-flex items-center gap-2">
+                  <Code className="h-4 w-4" aria-hidden />
+                  GitHub
+                </span>
               </a>
               <a
                 className="hover:text-zinc-900 dark:hover:text-zinc-50"
@@ -311,7 +363,19 @@ function App() {
                 target="_blank"
                 rel="noreferrer"
               >
-                LinkedIn
+                <span className="inline-flex items-center gap-2">
+                  <Link2 className="h-4 w-4" aria-hidden />
+                  LinkedIn
+                </span>
+              </a>
+              <a
+                className="hover:text-zinc-900 dark:hover:text-zinc-50"
+                href={`mailto:${site.email}`}
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Mail className="h-4 w-4" aria-hidden />
+                  Email
+                </span>
               </a>
               <a
                 className="hover:text-zinc-900 dark:hover:text-zinc-50"
