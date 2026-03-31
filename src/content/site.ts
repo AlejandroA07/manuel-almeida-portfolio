@@ -38,47 +38,61 @@ export const site = {
     cards: [
       {
         id: 'main-stack',
-        title: 'Most used stack',
+        title: 'Tech stack',
         intro:
-          'The stack I use the most for building scalable backends and modern, responsive UIs.',
+          'The technologies I use to build scalable backends and modern, responsive web applications.',
         bullets: [
-          'Backend: Java 17, Spring Boot 3, .NET',
-          'Frontend: React, TypeScript, Vite',
-          'Architecture: Clean Architecture, DDD, SOLID, CQRS',
-          'Databases: PostgreSQL, MySQL, MongoDB',
-          'Tools: Docker, Git, Linux',
+          'Databases: PostgreSQL, MySQL, MongoDB, SQLite',
+          'Backend: .NET 9, C#, Entity Framework, Spring Boot, Java, Gradle',
+          'Frontend: React, TypeScript, JavaScript, MVC, Vite',
+          'Architecture: Clean, Onion, Hexagonal, DDD, SOLID, CQRS',
+          'Cloud: Vercel, Railway, AWS',
         ],
         details:
-          'I specialize in building scalable and maintainable applications using modern Java/Spring Boot on the backend and React + TypeScript on the frontend. I strongly believe in writing clean, testable code following industry best practices like Clean Architecture and Domain-Driven Design.',
+          'I specialize in building scalable and maintainable applications using modern .NET and Java/Spring Boot on the backend, alongside React and MVC on the frontend. I am deeply committed to writing clean, testable code following advanced patterns like Onion and Hexagonal Architecture to ensure long-term maintainability.',
       },
       {
         id: 'coding-workflow',
         title: 'Coding workflow',
         intro:
-          'My development workflow is optimized for focus and speed.',
+          'My development workflow is optimized for focus, precision, and AI-assisted for speed.',
         bullets: [
-          'Editor: VS Code + Continue.dev',
-          'AI: Ollama (deepseek-coder-v2) on desktop + Gemini on MacBook',
-          'Task Management: Linear',
-          'Knowledge Base: Obsidian + private GitHub sync',
-          'Environment: Docker Compose',
+          'Editor: VS Code, Antigravity (Previously Cursor)',
+          'Terminal: Warp',
+          'CLI Tools: Gemini CLI, Aider, OpenCode',
+          'Task & Knowledge: Linear + Obsidian (Synced)',
+          'Containerization: Docker Compose & Kubernetes',
         ],
         details:
-          'I use a hybrid AI setup — running powerful local models on my desktop with the RTX 3060 and Gemini on my MacBook. Everything is carefully organized with Linear for tasks and Obsidian for notes, allowing me to switch seamlessly between machines while maintaining full control and privacy.',
+          'My workflow relies on a high-performance terminal like Warp and a heavily optimized VS Code setup. I use Codex primarily on my laptop for strategic planning and high-level architecture, while using Aider and specialized CLIs to execute well-defined, isolated tasks across the codebase.',
       },
       {
-        id: 'technologies-used',
-        title: 'Technologies used',
+        id: 'ai-setup',
+        title: 'Local & Cloud AI',
         intro:
-          'A snapshot of the technologies I’ve used in real projects and professional work.',
+          'A hybrid AI setup running powerful local models and state-of-the-art cloud LLMs.',
         bullets: [
-          'Java • Spring Boot • React • TypeScript • Vite',
-          '.NET • Entity Framework • Docker • PostgreSQL',
-          'Clean Architecture • DDD • CQRS + MediatR',
-          'Git • Jira • Tailwind • Framer Motion',
+          'Local: llama.cpp (Qwen 3.5 35B Q4_K_M), Qwen 3 Coder',
+          'Planning: OpenAI Codex (Laptop primary)',
+          'Image & Video: ComfyUI, Qwen Image, ltx 2',
+          'Others: Skills, Prompt Engineering, Agentic Workflows',
         ],
         details:
-          "I have hands-on experience with a wide range of modern technologies. Whether it's building microservices in Spring Boot, creating responsive interfaces in React, or setting up complete Docker environments, I enjoy learning and applying the right tool for each challenge.",
+          'My strategy involves high-level planning using Codex on my laptop, while the actual implementation and code writing is assisted by a combination of local LLMs with OpenCode and Gemini CLI for faster code delivery.',
+      },
+      {
+        id: 'mcp-servers',
+        title: 'MCP Servers',
+        intro:
+          'Extending AI capabilities with the Model Context Protocol for deep codebase integration.',
+        bullets: [
+          'Context-7',
+          'GitHub & Google Search MCP',
+          'Local File System MCP',
+          'Custom specialized servers',
+        ],
+        details:
+          'I use MCP servers like Context-7 to eliminate AI hallucinations by providing direct access to the latest official documentation for libraries and frameworks. This ensures the AI has up-to-the-minute context on new syntax and APIs, enabling highly precise code generation and intelligent technical search without the limitations of outdated training data.',
       },
       {
         id: 'hardware',
@@ -86,12 +100,12 @@ export const site = {
         intro:
           'A dual setup for maximum flexibility: performance when needed, portability when I’m on the move.',
         bullets: [
-          'Desktop: 32GB RAM, RTX 3060 12GB VRAM, powerful workstation',
-          'Laptop: MacBook Air (M-series, 16GB RAM)',
+          'Desktop: 32GB RAM, RTX 3060 12GB VRAM',
+          'Laptop: MacBook Air (M4-series, 16GB RAM)',
           'Dual setup for maximum flexibility and performance',
         ],
         details:
-          'I work with a powerful Windows desktop optimized for local AI development and heavy workloads, complemented by a lightweight MacBook Air for mobility. This combination gives me the best of both worlds — raw performance when needed and portability when I’m on the move.',
+          'I work with a Windows desktop optimized for local AI development and heavy workloads, complemented by a lightweight MacBook Air with the latest M4 chip. This combination gives me the best of both worlds — raw performance when needed and portability when I’m on the move.',
       },
       {
         id: 'hobbies',
@@ -104,7 +118,7 @@ export const site = {
           'Spending time with family',
         ],
         details:
-          "When I'm not coding I enjoy playing the guitar and singing with my wife and daughter. Playing ping pong with friends is also one of my favorite ways to disconnect and have fun.",
+          "When I'm not coding, I enjoy playing the guitar and singing with my family. Playing ping pong with friends is also one of my favorite ways to disconnect and have fun.",
       },
       {
         id: 'training',
@@ -114,9 +128,10 @@ export const site = {
         bullets: [
           'Gym training & running',
           'Boxing at Kubansk Boxningklubb',
+          'Massage & Stretching',
         ],
         details:
-          "I stay active by going to the gym, running regularly, and training at Kubansk Boxningklubb. Training is where I reset and build discipline — it carries over into how I work and improve.",
+          "I stay active by going to the gym, running regularly, and training at Kubansk Boxningklubb. I also prioritize massage and stretching for recovery and long-term health — it carries over into how I work and improve.",
       },
     ],
   },
