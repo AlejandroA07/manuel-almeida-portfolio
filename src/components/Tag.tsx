@@ -1,8 +1,11 @@
-export function Tag({ children }: { children: string }) {
+interface TagProps {
+  children: string
+}
+
+export function Tag({ children }: TagProps) {
   return (
     <span className="rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
       {children}
     </span>
   )
 }
-

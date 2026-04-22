@@ -4,17 +4,47 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#09090b" />
+    <title>Manuel Almeida · Backend-focused Full-Stack Developer</title>
     <meta
       name="description"
-      content="Manuel Almeida — Full-Stack Developer portfolio (Java, Spring Boot, React, TypeScript)."
+      content="Portfolio of Manuel Almeida, a backend-focused full-stack developer building secure and maintainable products with Java, Spring Boot, React, and TypeScript."
     />
-    <meta property="og:title" content="Manuel Almeida — Portfolio" />
+    <link rel="canonical" href="https://manuel-almeida-portfolio.vercel.app" />
+
+    <meta
+      property="og:title"
+      content="Manuel Almeida · Backend-focused Full-Stack Developer"
+    />
     <meta
       property="og:description"
-      content="Full-Stack Developer — Java, Spring Boot, React, TypeScript."
+      content="Backend-focused full-stack developer building secure, maintainable products with Java, Spring Boot, React, and TypeScript."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://manuel-almeida-portfolio.vercel.app" />
+    <meta
+      property="og:image"
+      content="https://manuel-almeida-portfolio.vercel.app/og-image.svg"
+    />
+    <meta
+      property="og:image:alt"
+      content="Branded social preview for Manuel Almeida portfolio highlighting Java, Spring Boot, React, and TypeScript expertise."
+    />
+
     <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Manuel Almeida · Backend-focused Full-Stack Developer"
+    />
+    <meta
+      name="twitter:description"
+      content="Backend-focused full-stack developer building secure, maintainable products with Java, Spring Boot, React, and TypeScript."
+    />
+    <meta
+      name="twitter:image"
+      content="https://manuel-almeida-portfolio.vercel.app/og-image.svg"
+    />
+
     <script>
       ;(() => {
         try {
@@ -22,20 +52,47 @@
           const saved = localStorage.getItem(key)
           const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
           const isDark = saved === 'dark' || (saved === null && prefersDark)
-          
-          if (isDark) {
-            document.documentElement.classList.add('dark')
-            document.documentElement.style.colorScheme = 'dark'
-          } else {
-            document.documentElement.classList.remove('dark')
-            document.documentElement.style.colorScheme = 'light'
-          }
+
+          document.documentElement.classList.toggle('dark', isDark)
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light'
         } catch {
           // ignore
         }
       })()
     </script>
-    <title>Manuel Almeida — Portfolio</title>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "name": "Manuel Almeida",
+            "jobTitle": "Backend-focused Full-Stack Developer",
+            "url": "https://manuel-almeida-portfolio.vercel.app",
+            "email": "mailto:ale121791@gmail.com",
+            "telephone": "0720392470",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Annebergsgatan 25",
+              "addressLocality": "Malmö",
+              "addressRegion": "Skåne",
+              "addressCountry": "SE"
+            },
+            "sameAs": [
+              "https://github.com/AlejandroA07",
+              "https://www.linkedin.com/in/leivaalmeida"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "name": "Manuel Almeida Portfolio",
+            "url": "https://manuel-almeida-portfolio.vercel.app",
+            "description": "Portfolio of Manuel Almeida, a backend-focused full-stack developer building secure and maintainable products with Java, Spring Boot, React, and TypeScript."
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

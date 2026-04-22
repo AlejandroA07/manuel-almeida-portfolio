@@ -18,4 +18,18 @@ body {
   body {
     @apply bg-white text-zinc-800 antialiased dark:bg-zinc-950 dark:text-zinc-100;
   }
+
+  * {
+    @apply border-zinc-200 dark:border-zinc-800;
+  }
+
+  a,
+  button {
+    @apply outline-none;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    @apply ring-2 ring-zinc-950 ring-offset-2 ring-offset-white dark:ring-zinc-50 dark:ring-offset-zinc-950;
+  }
 }

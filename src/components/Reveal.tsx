@@ -1,7 +1,17 @@
 import type { ReactNode } from 'react'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 
-export function Reveal({ children }: { children: ReactNode }) {
+interface RevealProps {
+  children: ReactNode
+}
+
+export function Reveal({ children }: RevealProps) {
+  const prefersReducedMotion = useReducedMotion()
+
+  if (prefersReducedMotion) {
+    return <>{children}</>
+  }
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 12 }}
@@ -13,4 +23,3 @@ export function Reveal({ children }: { children: ReactNode }) {
     </motion.div>
   )
 }
-
