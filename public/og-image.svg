@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">Manuel Almeida — .NET Backend Developer</title>
+  <desc id="description">Portfolio social preview with C#, ASP.NET Core, Entity Framework Core and PostgreSQL.</desc>
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#ffffff" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx="75%" cy="18%" r="65%">
+      <stop offset="0" stop-color="#14b8a6" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#14b8a6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#09090b"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="72" y="72" width="58" height="58" rx="16" fill="#f4f4f5"/>
+  <text x="101" y="109" text-anchor="middle" fill="#09090b" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700">MA</text>
+  <circle cx="87" cy="190" r="6" fill="#14b8a6"/>
+  <text x="106" y="197" fill="#5eead4" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="3">.NET BACKEND DEVELOPER</text>
+  <text x="72" y="310" fill="#fafafa" font-family="Inter, Arial, sans-serif" font-size="72" font-weight="700">Manuel Almeida</text>
+  <text x="72" y="378" fill="#a1a1aa" font-family="Inter, Arial, sans-serif" font-size="30">Secure, maintainable backend systems.</text>
+  <g font-family="Inter, Arial, sans-serif" font-size="20" fill="#d4d4d8">
+    <rect x="72" y="455" width="94" height="46" rx="23" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="119" y="485" text-anchor="middle">C#</text>
+    <rect x="180" y="455" width="194" height="46" rx="23" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="277" y="485" text-anchor="middle">ASP.NET Core</text>
+    <rect x="388" y="455" width="244" height="46" rx="23" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="510" y="485" text-anchor="middle">Entity Framework Core</text>
+    <rect x="646" y="455" width="172" height="46" rx="23" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="732" y="485" text-anchor="middle">PostgreSQL</text>
+  </g>
+  <text x="72" y="566" fill="#71717a" font-family="Inter, Arial, sans-serif" font-size="20">Malmö, Sweden · manuel-almeida-portfolio.vercel.app</text>
+</svg>

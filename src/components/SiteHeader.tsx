@@ -31,7 +31,7 @@ export function SiteHeader({
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-zinc-200/80 bg-white/80 backdrop-blur dark:border-zinc-800/80 dark:bg-zinc-950/80">
+    <header className="sticky top-0 z-50 border-b border-zinc-200/70 bg-white/80 backdrop-blur-xl dark:border-zinc-800/70 dark:bg-zinc-950/80">
       <Container>
         <nav
           className="flex min-h-16 items-center justify-between gap-4"
@@ -39,18 +39,19 @@ export function SiteHeader({
         >
           <a
             href="#home"
-            className="text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-50"
+            className="group inline-flex items-center gap-2 text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-50"
             onClick={closeMobileMenu}
           >
-            {siteName}
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-zinc-950 text-[10px] font-bold text-white transition group-hover:bg-teal-700 dark:bg-zinc-50 dark:text-zinc-950 dark:group-hover:bg-teal-300">MA</span>
+            <span className="max-[360px]:hidden">{siteName}</span>
           </a>
 
           <div className="hidden items-center gap-4 sm:flex">
-            <div className="flex items-center gap-6 text-sm text-zinc-600 dark:text-zinc-300">
+            <div className="flex items-center gap-5 text-sm text-zinc-600 dark:text-zinc-300">
               {navItems.map((item) => (
                 <a
                   key={item.href}
-                  className="transition hover:text-zinc-900 dark:hover:text-zinc-50"
+                  className="transition hover:text-teal-700 dark:hover:text-teal-300"
                   href={item.href}
                 >
                   {item.label}

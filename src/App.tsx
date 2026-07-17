@@ -8,9 +8,9 @@ import { useTheme } from './hooks/useTheme'
 import { ContactSection } from './sections/ContactSection'
 import { ExperienceSection } from './sections/ExperienceSection'
 import { HeroSection } from './sections/HeroSection'
-import { PersonalSection } from './sections/PersonalSection'
+import { AboutSection } from './sections/AboutSection'
 import { ProjectsSection } from './sections/ProjectsSection'
-import { StrengthsSection } from './sections/StrengthsSection'
+import { SkillsSection } from './sections/SkillsSection'
 
 function App() {
   const { locale, toggleLocale } = useLocale()
@@ -57,10 +57,6 @@ function App() {
           cvDownloadUrl={site.cv.href}
           cvLabel={site.cv.label}
           cvFileName={site.cv.fileName}
-          linkedInHref={site.contactSection.primaryLinks.find(
-            (link) => link.label === 'LinkedIn',
-          )?.href}
-          linkedInLabel={site.ui.linkedInLabel}
           roleLine={site.roleLine}
         />
         <ProjectsSection
@@ -68,8 +64,8 @@ function App() {
           statusLabels={site.ui.statusLabels}
         />
         <ExperienceSection content={site.experienceSection} />
-        <StrengthsSection content={site.strengthsSection} />
-        <PersonalSection content={site.personalSection} />
+        <SkillsSection content={site.skillsSection} />
+        <AboutSection content={site.aboutSection} />
         <ContactSection content={site.contactSection} contact={site.contact} />
       </main>
 
