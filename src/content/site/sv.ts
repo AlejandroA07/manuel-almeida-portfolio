@@ -1,262 +1,241 @@
 import { PROJECT_STATUS, type SiteContent } from '../../types/site'
 
 export const siteSv: SiteContent = {
-    name: 'Manuel Almeida',
-    roleLine:
-      'Backend-fokuserad Full-Stack Developer · Java · Spring Boot · React · TypeScript',
-    navItems: [
-      { label: 'Projekt', href: '#projects' },
-      { label: 'Erfarenhet', href: '#experience' },
-      { label: 'Styrkor', href: '#strengths' },
-      { label: 'Personligt', href: '#personal-space' },
-      { label: 'Kontakt', href: '#contact' },
+  name: 'Manuel Almeida',
+  roleLine: '.NET Backendutvecklare · Malmö, Sverige',
+  navItems: [
+    { label: 'Projekt', href: '#projects' },
+    { label: 'Erfarenhet', href: '#experience' },
+    { label: 'Kompetenser', href: '#skills' },
+    { label: 'Om mig', href: '#about' },
+    { label: 'Kontakt', href: '#contact' },
+  ],
+  cv: {
+    enabled: true,
+    fileName: 'manuel-almeida-cv-swedish.pdf',
+    href: '/cv-sv.pdf',
+    label: 'Ladda ner CV',
+  },
+  contact: {
+    email: 'ale121791@gmail.com',
+    location: 'Malmö, Sverige',
+  },
+  seo: {
+    description:
+      'Portfolio för Manuel Almeida, .NET-backendutvecklare som bygger säkra och underhållbara applikationer med C#, ASP.NET Core, Entity Framework Core och PostgreSQL.',
+    imageAlt:
+      'Manuel Almeida, .NET Backendutvecklare — C#, ASP.NET Core, Entity Framework Core och PostgreSQL.',
+    imagePath: '/og-image.svg',
+    siteUrl: 'https://manuel-almeida-portfolio.vercel.app',
+    title: 'Manuel Almeida · .NET Backendutvecklare',
+  },
+  hero: {
+    availability: 'Öppen för roller inom backend- och .NET-utveckling.',
+    ctaHref: '#projects',
+    ctaLabel: 'Utforska mina projekt',
+    intro:
+      'Jag arbetar främst med C#, ASP.NET Core, Entity Framework Core, databaser och backendarkitektur med fokus på säkerhet, underhållbarhet och tydlig ansvarsfördelning.',
+    supportingPoints: [
+      'C# & ASP.NET Core',
+      'Entity Framework Core',
+      'REST API:er & PostgreSQL',
     ],
-    cv: {
-      enabled: true,
-      fileName: 'manuel-almeida-cv-sv.pdf',
-      href: '/cv-sv.pdf',
-      label: 'Ladda ner CV',
-    },
-    contact: {
-      address: 'Annebergsgatan 25, Malmö, Skåne',
-      email: 'ale121791@gmail.com',
-      location: 'Malmö, Sverige',
-      phone: '0720392470',
-    },
-    seo: {
+    title: '.NET-backendutvecklare med fokus på API:er, data och underhållbara system.',
+    focus: {
       description:
-        'Portfolio för Manuel Almeida, en backend-fokuserad full-stack-utvecklare som bygger säkra och hållbara produkter med Java, Spring Boot, React och TypeScript.',
-      imageAlt:
-        'Social förhandsvisning för Manuel Almeidas portfolio med fokus på Java, Spring Boot, React och TypeScript.',
-      imagePath: '/og-image.svg',
-      siteUrl: 'https://manuel-almeida-portfolio.vercel.app',
-      title: 'Manuel Almeida · Backend-fokuserad Full-Stack Developer',
+        'En personlig digital butler-applikation som hanterar den digitala sidan av vardagen och kan växa med nya assistentliknande funktioner.',
+      href: 'https://github.com/AlejandroA07/Alfred',
+      label: 'Bygger just nu',
+      linkLabel: 'Se Alfred på GitHub',
+      stack: ['.NET 10', 'ASP.NET Core', 'PostgreSQL', 'React'],
+      title: 'Alfred',
     },
-    hero: {
-      availability:
-        'Baseras i Malmö och är öppen för produktfokuserade utvecklarroller.',
-      ctaHref: '#projects',
-      ctaLabel: 'Se utvalda projekt',
-      intro:
-        'Jag bygger backend-starka webbapplikationer med fokus på clean architecture, säkerhetstänk och frontendupplevelser som förblir enkla, snabba och underhållbara.',
-      supportingPoints: [
-        'Mer än två års erfarenhet av systemutveckling',
-        'Spring Boot, Java, PostgreSQL, React, TypeScript',
-        'Clean, hexagonal och testbar arkitektur',
-      ],
-      title:
-        'Driven utvecklare med en passion för Clean Architecture och robust systemdesign. Med en stark grund i Java-ekosystemet.',
-    },
-    projectsSection: {
-      architectureLabel: 'Arkitektur',
-      eyebrow: 'Utvalda projekt',
-      fallbackLinkLabel: 'Länkar läggs till när projektet är redo att delas.',
-      featuredLabel: 'Utvalt projekt',
-      intro:
-        'De här projekten visar hur jag tänker kring leverans: tydliga domängränser, hållbar backendkod och produktbeslut som kan växa utan att kodbasen blir kaotisk.',
-      items: [
-        {
-          architecture:
-            'Monolitisk MVC-applikation med lagerindelad backendstruktur, Entity Framework för dataåtkomst och deployment på Railway.',
-          description:
-            'En bilhandelsplattform som jag påbörjade under studietiden och fortsatt utveckla för att förbättra domänmodellering, CRUD-flöden och produktionsdisciplin.',
-          featured: true,
-          href: 'https://webb-production-3213.up.railway.app/',
-          outcome:
-            'Fördjupade min erfarenhet av relationer i Entity Framework, adminflöden, deploy pipelines och avvägningarna i att låta en MVC-kodbas växa över tid.',
-          role:
-            'Ensamutvecklare med ansvar för backend, datamodell, UI-flöden och deployment.',
-          status: PROJECT_STATUS.LIVE,
-          tech: ['.NET 9', 'C#', 'Entity Framework', 'MySQL', 'MVC', 'Railway'],
-          title: 'Westcoast Cars',
-        },
-        {
-          architecture:
-            'Spring Boot-API kopplat till en React + TypeScript-frontend för flöden kring eventupptäckt.',
-          description:
-            'Ett koncept för att hjälpa människor hitta relevanta aktiviteter i närheten genom en renare sök- och bläddringsupplevelse.',
-          featured: false,
-          linkNote:
-            'Repository-länken publiceras när projektet har ett renare publikt skick.',
-          outcome:
-            'Fördjupade min förståelse för service-design i Spring Boot, domänmodellering med MongoDB och integrationsmönster mellan API och frontend.',
-          role:
-            'Ensamutvecklare som formade domänen, backendtjänsterna och frontendintegrationen.',
-          status: PROJECT_STATUS.IN_PROGRESS,
-          tech: [
-            'Spring Boot',
-            'Java',
-            'Gradle',
-            'MongoDB',
-            'React',
-            'TypeScript',
-            'Vite',
-          ],
-          title: 'SocialSync',
-        },
-        {
-          architecture:
-            'Planerad React + TypeScript-applikation för fokuserade träningsloopar och uppföljning av framsteg.',
-          description:
-            'Ett framtida projekt för att träna schacktaktik genom repetition, feedbackloopar och mätbar progression.',
-          featured: false,
-          linkNote:
-            'Konceptfas — implementationen börjar efter nuvarande iterationer av portfolio och eventprodukt.',
-          outcome:
-            'Reserverat som en produktövning kring vanebildning, state management och lärandeorienterad UX.',
-          role: 'Planerat solo-projekt från produktidé till implementation.',
-          status: PROJECT_STATUS.PLANNED,
-          tech: ['React', 'TypeScript'],
-          title: 'Chess Trainer',
-        },
-      ],
-      livePreviewLabel: 'Live-demo',
-      outcomeLabel: 'Resultat / lärdom',
-      repositoryLabel: 'Repository',
-      roleLabel: 'Roll',
-      title: 'Projekt som visar hur jag bygger',
-    },
-    experienceSection: {
-      body: [
-        'Jag är Full-Stack Developer med mer än 2 års kod erfarenhet av att bygga robusta backendsystem och moderna webbapplikationer.',
-        'Min väg innehåller en säkerhetsinriktad systemutbildning på JENSEN i Malmö, praktikperioder och professionellt arbete där jag stärkte grunderna i .NET, Java, Spring Boot, PostgreSQL, React, TypeScript, Azure och CI/CD.',
-        'Det jag bryr mig mest om är att omvandla komplexitet till en struktur som teamet faktiskt kan leva med: tydliga gränser, underhållbar kod och tillräcklig produktförståelse för att leverera något värdefullt utan att överdesigna.',
-      ],
-      eyebrow: 'Erfarenhet & påverkan',
-      highlights: [
-        {
-          description:
-            'Professionellt arbete genom praktik och heltidsleverans med verkligt ansvar för featureutveckling och iteration.',
-          label: 'Professionell erfarenhet',
-          value: '2 år',
-        },
-        {
-          description:
-            'Säkerhetsinriktad utbildning kombinerad med praktisk backendleverans i .NET- och Spring Boot-ekosystem.',
-          label: 'Kärnkompetens',
-          value: 'Säkerhet + backend',
-        },
-        {
-          description:
-            'Bekväm med att röra mig mellan databaser, API:er, frontendintegration och deploy-flöden.',
-          label: 'Leveransbredd',
-          value: 'Databas → UI',
-        },
-      ],
-      title: 'Erfarenhet som omsätts i produktleverans',
-    },
-    strengthsSection: {
-      eyebrow: 'Så arbetar jag',
-      intro:
-        'Jag är som mest värdefull när ett team behöver någon som bryr sig om grunderna: backendstruktur, läsbar kod och beslut som fortfarande känns riktiga sex månader senare.',
-      items: [
-        {
-          description:
-            'Jag använder clean, onion och hexagonal thinking för att hålla ansvar separerade och kodbasen lättare att vidareutveckla.',
-          title: 'Arkitektur först',
-        },
-        {
-          description:
-            'Jag föredrar lösningar som gör testning, refaktorering och ägarskap tydligare istället för att jaga kortsiktig fart på bekostnad av underhållbarhet.',
-          title: 'Hållbar leverans',
-        },
-        {
-          description:
-            'Min bakgrund gör att jag tänker på säkra standarder, datahantering och produktionsavvägningar tidigt i processen istället för att lägga till det i efterhand.',
-          title: 'Säkerhetstänk',
-        },
-        {
-          description:
-            'Jag kan arbeta över React, TypeScript, Java, Spring Boot, SQL och deploy-verktyg för att ta idéer från koncept till levererad produkt.',
-          title: 'Fullstack-genomförande',
-        },
-      ],
-      title: 'Styrkor jag tar med till ett ingenjörsteam',
-    },
-    personalSection: {
-      closeLabel: 'Stäng',
-      eyebrow: 'Utanför koden',
-      intro:
-        'En kort bild av vanor och intressen som formar hur jag arbetar — utan att portfolion blir en katalog över verktyg.',
-      items: [
-        {
-          bullets: [
-            'Jag bryr mig om starka grunder före flashiga abstraktioner',
-            'Jag föredrar tydlighet, dokumentation och kod som team kan bygga vidare på säkert',
-            'Jag gillar att kombinera arkitekturtänk med praktisk leverans',
-          ],
-          details:
-            'Mitt standardläge är att förstå problemet först och sedan välja den enklaste struktur som klarar verklig produktutveckling över tid. Det leder oftast till bättre gränser, färre överraskningar och lugnare underhåll senare.',
-          id: 'working-style',
-          intro: 'Principerna som formar hur jag fattar tekniska beslut.',
-          title: 'Arbetssätt',
-        },
-        {
-          bullets: [
-            'VS Code, terminalflöden och Docker-baserade miljöer',
-            'AI-verktyg används för att accelerera utförande, inte ersätta förståelse',
-            'Kontinuerligt lärande genom personliga projekt och iteration',
-          ],
-          details:
-            'Jag använder moderna verktyg för att röra mig snabbare, men jag bryr mig betydligt mer om att arkitekturen är sund och att koden är begriplig än om att samla på trendiga setups.',
-          id: 'tooling',
-          intro: 'Verktyg spelar roll, men bara när de förbättrar kvalitet och fokus.',
-          title: 'Verktyg med syfte',
-        },
-        {
-          bullets: [
-            'Gymträning, löpning och boxning',
-            'Gitarr och sång med familjen',
-            'Tid med vänner och familj för att hålla mig jordad',
-          ],
-          details:
-            'Utanför jobbet värderar jag vanor som håller mig konsekvent och nyfiken. Träning, musik och familjetid hjälper mig att ta med bättre energi och perspektiv in i ingenjörsarbetet.',
-          id: 'outside-work',
-          intro: 'Rutinerna som håller mig balanserad och konsekvent.',
-          title: 'Livet utanför jobbet',
-        },
-      ],
-      openLabel: 'Öppna',
-      title: 'Lite mer om mig',
-    },
-    contactSection: {
-      eyebrow: 'Kontakt',
-      intro:
-        'Om du rekryterar till en roll där starka backend-grunder, produktorienterad fullstackleverans och underhållbar arkitektur spelar roll, pratar jag gärna vidare.',
-      lead: 'Låt oss prata om backendsystem, produktleverans eller ert nästa teambehov.',
-      primaryLinks: [
-        { label: 'E-post', href: 'mailto:ale121791@gmail.com' },
-        { label: 'LinkedIn', href: 'https://www.linkedin.com/in/leivaalmeida' },
-        { label: 'GitHub', href: 'https://github.com/AlejandroA07' },
-      ],
-      title: 'Hör av dig',
-    },
-    ui: {
-      footer: {
-        builtWithLabel:
-          'Byggd med React, TypeScript och ett backend-först-tänk.',
-        contactLabel: 'Kontakt',
-        links: [
-          { label: 'GitHub', href: 'https://github.com/AlejandroA07' },
-          { label: 'LinkedIn', href: 'https://www.linkedin.com/in/leivaalmeida' },
-          { label: 'Till toppen', href: '#home' },
+  },
+  projectsSection: {
+    architectureLabel: 'Teknisk inriktning',
+    activeLabel: 'Aktiva projekt',
+    eyebrow: 'Utvalda projekt',
+    fallbackLinkLabel: 'Projektdetaljer läggs till i takt med att utvecklingen går framåt.',
+    featuredLabel: 'Huvudprojekt',
+    intro:
+      'En transparent bild av det jag bygger just nu. Varje projekt utvecklas fortfarande, och reporna visar besluten, strukturen och framstegen bakom arbetet.',
+    items: [
+      {
+        architecture:
+          'En modulär monolit i .NET 10 med ASP.NET Core, Entity Framework Core, PostgreSQL och en PWA byggd med React och TypeScript.',
+        description:
+          'Alfred är en personlig digital butler-applikation, döpt efter Batmans mångsidiga butler. Den är utformad som ett utbyggbart system för att hantera den digitala sidan av vardagen, inklusive ekonomi, påminnelser, inköp, planering och framtida assistentliknande automatiseringar.',
+        featured: true,
+        outcome:
+          'Etablerar tillförlitliga moduler och förbereder applikationen för sin första VPS-driftsättning.',
+        phase: 'active',
+        repo: 'https://github.com/AlejandroA07/Alfred',
+        status: PROJECT_STATUS.IN_PROGRESS,
+        tech: ['.NET 10', 'ASP.NET Core', 'Entity Framework Core', 'PostgreSQL', 'React 19', 'TypeScript', 'Docker Compose'],
+        title: 'Alfred',
+      },
+      {
+        architecture:
+          'Clean Architecture med ett REST API och en MVC-klient, byggt med Entity Framework Core och PostgreSQL.',
+        description:
+          'Westcoast Cars är en bilhandelsplattform med kataloghantering, autentisering, administrativa flöden och kundinriktad fordonssökning.',
+        featured: false,
+        outcome:
+          'Projektet är under aktiv utveckling. Nuvarande fokus är att stärka arkitekturen, autentiseringen, de automatiserade testerna och beredskapen för driftsättning.',
+        phase: 'active',
+        repo: 'https://github.com/AlejandroA07/car-dealer',
+        status: PROJECT_STATUS.IN_PROGRESS,
+        tech: ['.NET 10', 'ASP.NET Core', 'EF Core', 'PostgreSQL', 'CQRS', 'JWT', 'Docker'],
+        title: 'Westcoast Cars',
+      },
+      {
+        architecture:
+          'En tidig applikationsgrund i .NET 10 med deterministisk verifiering, CI och säkerhetskontroller.',
+        description:
+          'Solo Master är en personlig lärplattform som hjälper användare att skapa ett seriöst och strukturerat sätt att lära sig. Användarna ska kunna forma sin egen lärväg och följa en metod som går längre än kortsiktig memorering, med fokus på djupare förståelse, långsiktig retention och förmågan att förklara och tillämpa det de har lärt sig.',
+        featured: false,
+        phase: 'active',
+        repo: 'https://github.com/AlejandroA07/solo-master',
+        status: PROJECT_STATUS.IN_PROGRESS,
+        tech: ['.NET 10', 'ASP.NET Core', 'Razor Pages', 'EF Core', 'SQLite', 'GitHub Actions'],
+        title: 'Solo Master',
+      },
+      {
+        description:
+          'Reserverat för framtida utveckling. Omfattning, teknik och repo läggs till när implementationen börjar.',
+        featured: false,
+        phase: 'upcoming',
+        status: PROJECT_STATUS.IN_PROGRESS,
+        tech: [],
+        title: 'Focus Training Mapper',
+      },
+      {
+        description:
+          'Reserverat för framtida utveckling. Omfattning, teknik och repo läggs till när implementationen börjar.',
+        featured: false,
+        phase: 'upcoming',
+        status: PROJECT_STATUS.IN_PROGRESS,
+        tech: [],
+        title: 'Chess Hustle',
+      },
+      {
+        description:
+          'Reserverat för framtida utveckling. Omfattning, teknik och repo läggs till när implementationen börjar.',
+        featured: false,
+        phase: 'upcoming',
+        status: PROJECT_STATUS.IN_PROGRESS,
+        tech: [],
+        title: 'RabattGiganten',
+      },
+    ],
+    livePreviewLabel: 'Öppna liveversion',
+    outcomeLabel: 'Nuvarande fokus',
+    repositoryLabel: 'Se repository',
+    title: 'Pågående arbete, byggt öppet',
+    upcomingIntro:
+      'De här projekten lämnas medvetet utan tekniska påståenden tills utvecklingen börjar.',
+    upcomingLabel: 'Nästa projekt',
+  },
+  experienceSection: {
+    eyebrow: 'Professionell erfarenhet',
+    intro:
+      'Praktisk erfarenhet av backendutveckling, API-integration, felsökning, testning, frontendintegration och leveransflöden.',
+    items: [
+      {
+        company: 'WorkReady Sverige AB',
+        description: [
+          'Bidrog till en plattform som hjälper utvecklare att hitta arbete, med en backend byggd i Java 21 och Spring Boot samt en frontend i React, TypeScript och Vite.',
+          'Utvecklade ett centralt dataflöde för att hämta, bearbeta och strukturera information om jobb och arbetsgivare från externa källor. Omstrukturerade och refaktorerade även en AI-genererad frontendkodbas med SOLID-principer.',
         ],
+        location: 'Malmö, Sverige',
+        period: 'Okt 2025 — Jan 2026',
+        role: 'Praktikant inom systemutveckling · Deltid',
+        tech: ['Java 21', 'Spring Boot', 'PostgreSQL', 'React', 'TypeScript'],
       },
-      header: {
-        closeMenuLabel: 'Stäng navigationsmenyn',
-        darkLabel: 'Mörk',
-        languageToggleLabel: 'Byt språk till engelska',
-        lightLabel: 'Ljus',
-        openMenuLabel: 'Öppna navigationsmenyn',
-        switchToDarkLabel: 'Byt till mörkt läge',
-        switchToLightLabel: 'Byt till ljust läge',
+      {
+        company: 'Aveer Consulting AB',
+        description: [
+          'Arbetade som fullstackutvecklare med en intern produkt, med fokus på backendutveckling i C# och .NET samt frontendutveckling i React och Next.js.',
+          'Designade och vidareutvecklade REST API:er, arbetade med MongoDB-baserad funktionalitet och bidrog till integration, felsökning, testning och funktionsleverans i ett agilt team.',
+        ],
+        location: 'Göteborg, Sverige',
+        period: 'Jun 2024 — Nov 2024',
+        role: 'Systemutvecklare',
+        tech: ['C#', '.NET', 'REST API:er', 'MongoDB', 'React', 'Next.js', 'Microsoft Azure'],
       },
-      linkedInLabel: 'LinkedIn',
-      skipToContentLabel: 'Hoppa till innehållet',
-      statusLabels: {
-        [PROJECT_STATUS.LIVE]: 'live',
-        [PROJECT_STATUS.IN_PROGRESS]: 'pågående',
-        [PROJECT_STATUS.PLANNED]: 'planerad',
+      {
+        company: 'Aveer Consulting AB',
+        description: [
+          'Utvecklade backendfunktionalitet och RESTful API:er i C# och .NET som del av ett internt programvaruinitiativ.',
+          'Arbetet omfattade API-design, systemintegration, felsökning, testning och gemensamma Git-flöden i en professionell teammiljö.',
+        ],
+        location: 'Göteborg, Sverige',
+        period: 'Okt 2023 — Maj 2024',
+        role: 'Praktikant inom systemutveckling · LIA 1 & LIA 2',
+        tech: ['C#', '.NET', 'REST API:er', 'Testning', 'Git'],
       },
+    ],
+    title: 'Erfarenhet förankrad i leverans',
+  },
+  skillsSection: {
+    eyebrow: 'Tekniska kompetenser',
+    intro:
+      'Backend är mitt huvudfokus, kompletterat med de frontend-, moln- och leveranskunskaper som krävs för att ta en funktion från idé till fungerande programvara.',
+    items: [
+      { title: 'Backend', items: ['C#', '.NET', 'ASP.NET Core', 'Entity Framework Core', 'REST API:er', 'MVC', 'CQRS', 'JWT', 'ASP.NET Core Identity'] },
+      { title: 'Data', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'SQLite'] },
+      { title: 'Arkitektur & kvalitet', items: ['Clean Architecture', 'Modulära monoliter', 'Lagerindelad arkitektur', 'SOLID', 'Automatiserade tester', 'xUnit'] },
+      { title: 'Frontend', items: ['React', 'TypeScript', 'Next.js', 'Vite', 'JavaScript', 'HTML', 'CSS'] },
+      { title: 'Moln & leverans', items: ['Microsoft Azure', 'Docker', 'Docker Compose', 'CI/CD', 'GitHub Actions', 'Git', 'Bitbucket', 'Agile', 'Scrum'] },
+    ],
+    title: 'En backend-fokuserad verktygslåda',
+  },
+  aboutSection: {
+    eyebrow: 'Om mig',
+    paragraphs: [
+      'Jag är en backend-fokuserad .NET-utvecklare baserad i Malmö. Jag har slutfört en tvåårig systemutvecklarutbildning med inriktning på säker programvaruutveckling och har sedan dess tillämpat kunskaperna i professionella roller och pågående .NET-projekt.',
+      'Även om backendutveckling är mitt huvudfokus arbetar jag också med React, TypeScript, Next.js samt både relationsdatabaser och NoSQL-databaser.',
+    ],
+    portraitAlt: 'Porträtt av Manuel Almeida i en Coders at Work-tröja.',
+    principles: ['Förstå problemet innan abstraktionen väljs', 'Gör säkerhet och testning till en del av designen', 'Föredra tydliga, underhållbara system framför onödig komplexitet'],
+    principlesLabel: 'Så tar jag mig an arbetet',
+    title: 'Backendfokus med produktperspektiv',
+  },
+  contactSection: {
+    eyebrow: 'Kontakt',
+    intro:
+      'Jag är baserad i Malmö och öppen för roller inom backend- och .NET-utveckling. Om min erfarenhet passar det ert team bygger hör jag gärna från er.',
+    lead: 'Låt oss bygga något pålitligt.',
+    primaryLinks: [
+      { label: 'E-post', href: 'mailto:ale121791@gmail.com' },
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/leivaalmeida' },
+      { label: 'GitHub', href: 'https://github.com/AlejandroA07' },
+    ],
+    title: 'Inled ett samtal',
+  },
+  ui: {
+    footer: {
+      builtWithLabel: 'Byggd med React och TypeScript.',
+      contactLabel: 'Kontakt',
+      links: [
+        { label: 'GitHub', href: 'https://github.com/AlejandroA07' },
+        { label: 'LinkedIn', href: 'https://www.linkedin.com/in/leivaalmeida' },
+        { label: 'Till toppen', href: '#home' },
+      ],
     },
-  }
+    header: {
+      closeMenuLabel: 'Stäng navigationsmenyn',
+      darkLabel: 'Mörk',
+      languageToggleLabel: 'Byt språk till engelska',
+      lightLabel: 'Ljus',
+      openMenuLabel: 'Öppna navigationsmenyn',
+      switchToDarkLabel: 'Byt till mörkt läge',
+      switchToLightLabel: 'Byt till ljust läge',
+    },
+    linkedInLabel: 'LinkedIn',
+    skipToContentLabel: 'Hoppa till innehållet',
+    statusLabels: {
+      [PROJECT_STATUS.IN_PROGRESS]: 'Pågående arbete',
+    },
+  },
+}

@@ -1,7 +1,5 @@
 export const PROJECT_STATUS = {
-  LIVE: 'live',
   IN_PROGRESS: 'in-progress',
-  PLANNED: 'planned',
 } as const
 
 export const SITE_LOCALE = {
@@ -11,6 +9,7 @@ export const SITE_LOCALE = {
 
 export type ProjectStatus = (typeof PROJECT_STATUS)[keyof typeof PROJECT_STATUS]
 export type SiteLocale = (typeof SITE_LOCALE)[keyof typeof SITE_LOCALE]
+export type ProjectPhase = 'active' | 'upcoming'
 
 export interface NavItem {
   href: string
@@ -30,30 +29,38 @@ export interface CvLink {
 }
 
 export interface ContactInfo {
-  address: string
   email: string
   location: string
-  phone: string
+}
+
+export interface HeroFocus {
+  description: string
+  href: string
+  label: string
+  linkLabel: string
+  stack: string[]
+  title: string
 }
 
 export interface HeroContent {
   availability: string
   ctaHref: string
   ctaLabel: string
+  focus: HeroFocus
   intro: string
   supportingPoints: string[]
   title: string
 }
 
 export interface ProjectCard {
-  architecture: string
+  architecture?: string
   description: string
   featured: boolean
   href?: string
   linkNote?: string
-  outcome: string
+  outcome?: string
+  phase: ProjectPhase
   repo?: string
-  role: string
   status: ProjectStatus
   tech: string[]
   title: string
@@ -61,6 +68,7 @@ export interface ProjectCard {
 
 export interface ProjectsSectionContent {
   architectureLabel: string
+  activeLabel: string
   eyebrow: string
   fallbackLinkLabel: string
   featuredLabel: string
@@ -69,49 +77,45 @@ export interface ProjectsSectionContent {
   livePreviewLabel: string
   outcomeLabel: string
   repositoryLabel: string
-  roleLabel: string
   title: string
+  upcomingIntro: string
+  upcomingLabel: string
 }
 
 export interface ExperienceItem {
-  description: string
-  label: string
-  value: string
+  company: string
+  description: string[]
+  location: string
+  period: string
+  role: string
+  tech: string[]
 }
 
 export interface ExperienceSectionContent {
-  body: string[]
-  eyebrow: string
-  highlights: ExperienceItem[]
-  title: string
-}
-
-export interface StrengthItem {
-  description: string
-  title: string
-}
-
-export interface StrengthsSectionContent {
   eyebrow: string
   intro: string
-  items: StrengthItem[]
+  items: ExperienceItem[]
   title: string
 }
 
-export interface PersonalCard {
-  bullets: string[]
-  details: string
-  id: string
-  intro: string
+export interface SkillGroup {
+  items: string[]
   title: string
 }
 
-export interface PersonalSectionContent {
-  closeLabel: string
+export interface SkillsSectionContent {
   eyebrow: string
   intro: string
-  items: PersonalCard[]
-  openLabel: string
+  items: SkillGroup[]
+  title: string
+}
+
+export interface AboutSectionContent {
+  eyebrow: string
+  paragraphs: string[]
+  portraitAlt: string
+  principles: string[]
+  principlesLabel: string
   title: string
 }
 
@@ -161,17 +165,17 @@ export interface SiteUiLabels {
 }
 
 export interface SiteContent {
+  aboutSection: AboutSectionContent
   contact: ContactInfo
   contactSection: ContactSectionContent
   cv: CvLink
+  experienceSection: ExperienceSectionContent
   hero: HeroContent
   name: string
   navItems: NavItem[]
-  personalSection: PersonalSectionContent
   projectsSection: ProjectsSectionContent
   roleLine: string
   seo: SeoContent
-  strengthsSection: StrengthsSectionContent
-  experienceSection: ExperienceSectionContent
+  skillsSection: SkillsSectionContent
   ui: SiteUiLabels
 }
